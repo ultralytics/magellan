@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository holds AGPL-3.0 licensed MATLAB tools for machine-learning Earth observation, combining neutron monitor data, MCNP transport maps, and NOAA sources into geospatial visualizations exportable to Google Maps and WebGL Earth. The main workflows are `NMDB/MAGELLAN.m`, `data/run1day.m`, and `MCNPMap/fcnMCNPmap.m`, which require MATLAB R2018a or newer plus the `functions-matlab` repository on the MATLAB path.
+MATLAB tools that map neutron monitor (NMDB), MCNP transport, and NOAA data for Google Maps and WebGL Earth; `NMDB/MAGELLAN.m`, `data/run1day.m`, and `MCNPMap/fcnMCNPmap.m` are the entry points.
 
 ## Core Principles (CRITICAL)
 
@@ -27,3 +25,13 @@ After opening a PR:
 3. Hand off or merge only on a clean final pass: one cold full-diff review returning LGTM with no findings, on a head that is still live at merge time.
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
+
+## Commands
+
+```matlab
+addpath(genpath('/path/to/magellan'))
+addpath(genpath('/path/to/functions-matlab'))
+MAGELLAN
+```
+
+- There is no build or test suite and CI never runs MATLAB: `format.yml` runs Prettier (Markdown/YAML), codespell, and lychee link checks with `python: false`, and `cla.yml` checks CLA signatures. Verify MATLAB changes by running the affected entry point in MATLAB R2018a or newer.
